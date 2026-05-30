@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backroad Farms & Growth | Rural Land Development Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --earth: #8B6914;
+    --wheat: #D4A843;
+    --cream: #F5EDD6;
+    --bark: #3D2B1F;
+    --sage: #5C7A4E;
+    --white: #FDFAF4;
+    --text: #2C2416;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(26,46,26,0.97);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--wheat);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-logo span { color: var(--cream); }
+
+  .nav-cta {
+    background: var(--wheat);
+    color: var(--forest);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--cream); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 80% 50%, rgba(139,105,20,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(92,122,78,0.1) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--wheat);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--wheat);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--wheat);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(245,237,214,0.7);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 440px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--wheat);
+    color: var(--forest);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(245,237,214,0.3);
+    color: var(--cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--wheat);
+    color: var(--wheat);
+  }
+
+  /* HERO RIGHT — STATS CARD */
+  .hero-card {
+    background: rgba(245,237,214,0.05);
+    border: 1px solid rgba(212,168,67,0.2);
+    padding: 48px;
+    align-self: center;
+  }
+
+  .hero-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--wheat);
+    margin-bottom: 32px;
+  }
+
+  .service-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .service-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(245,237,214,0.08);
+  }
+
+  .service-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .service-icon {
+    width: 8px;
+    height: 8px;
+    background: var(--wheat);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .service-list strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .service-list span {
+    font-size: 13px;
+    color: rgba(245,237,214,0.5);
+  }
+
+  /* SECTION BASE */
+  section { padding: 100px 48px; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--forest);
+    margin-bottom: 20px;
+  }
+
+  .section-lead {
+    font-size: 18px;
+    font-weight: 300;
+    color: #5a4e3a;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* SERVICES SECTION */
+  .services { background: var(--cream); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--wheat);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { transform: translateY(-4px); }
+
+  .service-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: rgba(26,46,26,0.06);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 15px;
+    color: #5a4e3a;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .service-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--earth);
+    text-transform: uppercase;
+  }
+
+  /* TIERS SECTION */
+  .tiers { background: var(--forest); }
+
+  .tiers .section-h2 { color: var(--cream); }
+  .tiers .section-lead { color: rgba(245,237,214,0.6); }
+  .tiers .section-tag { color: var(--wheat); }
+  .tiers .section-tag::before { background: var(--wheat); }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .tier-card {
+    border: 1px solid rgba(212,168,67,0.15);
+    padding: 48px 36px;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .tier-card.featured {
+    border-color: var(--wheat);
+    background: rgba(212,168,67,0.05);
+  }
+
+  .tier-card.featured .tier-badge {
+    display: block;
+  }
+
+  .tier-badge {
+    display: none;
+    position: absolute;
+    top: -1px; right: 24px;
+    background: var(--wheat);
+    color: var(--forest);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+  }
+
+  .tier-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--wheat);
+    margin-bottom: 12px;
+  }
+
+  .tier-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .tier-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--wheat);
+    margin-bottom: 24px;
+  }
+
+  .tier-price span {
+    font-size: 16px;
+    color: rgba(245,237,214,0.4);
+    font-weight: 400;
+  }
+
+  .tier-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .tier-features li {
+    font-size: 14px;
+    color: rgba(245,237,214,0.7);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .tier-features li::before {
+    content: '✓';
+    color: var(--wheat);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tier-cta {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(212,168,67,0.3);
+    color: var(--wheat);
+    transition: all 0.2s;
+  }
+
+  .tier-card.featured .tier-cta {
+    background: var(--wheat);
+    color: var(--forest);
+    border-color: var(--wheat);
+  }
+
+  .tier-cta:hover {
+    background: var(--wheat);
+    color: var(--forest);
+  }
+
+  /* WHY SECTION */
+  .why { background: var(--white); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .why-point {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .why-point-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(26,46,26,0.08);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 60px;
+  }
+
+  .why-point h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  .why-point p {
+    font-size: 15px;
+    color: #5a4e3a;
+    line-height: 1.7;
+  }
+
+  .why-visual {
+    background: var(--forest);
+    padding: 56px 48px;
+    position: relative;
+  }
+
+  .why-visual::before {
+    content: '';
+    position: absolute;
+    top: 16px; left: 16px; right: -16px; bottom: -16px;
+    border: 1px solid rgba(212,168,67,0.2);
+    z-index: -1;
+  }
+
+  .why-stat {
+    margin-bottom: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(245,237,214,0.08);
+  }
+
+  .why-stat:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .why-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--wheat);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .why-stat-label {
+    font-size: 14px;
+    color: rgba(245,237,214,0.6);
+    line-height: 1.5;
+  }
+
+  /* CONTACT SECTION */
+  .contact { background: var(--cream); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--forest);
+    margin-bottom: 20px;
+  }
+
+  .contact-info p {
+    font-size: 16px;
+    color: #5a4e3a;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .contact-item-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .contact-item-text {
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .contact-item-text strong {
+    display: block;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--sage);
+    margin-bottom: 2px;
+  }
+
+  /* FORM */
+  .contact-form {
+    background: var(--white);
+    padding: 48px;
+  }
+
+  .form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(26,46,26,0.15);
+    background: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--earth);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+
+  .form-submit:hover { background: var(--earth); }
+
+  .form-note {
+    font-size: 12px;
+    color: #8a7a5a;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bark);
+    padding: 48px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--wheat);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .footer-sub {
+    font-size: 13px;
+    color: rgba(245,237,214,0.4);
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(245,237,214,0.4);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--wheat); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-btns { animation-delay: 0.55s; }
+  .hero-card { animation: fadeUp 0.8s 0.4s ease forwards; opacity: 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    section { padding: 72px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .tiers-grid { grid-template-columns: 1fr; gap: 16px; }
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-form { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Backroad <span>Farms & Growth</span></div>
+  <a href="#contact" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">Rural Land Development Consulting</div>
+      <h1>Turn Your Land Into <em>Income & Opportunity</em></h1>
+      <p class="hero-sub">We help landowners, investors, and developers unlock the hidden potential of rural properties — from zoning and entitlements to ADUs, subdivisions, and ground-up builds.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Book a Free Call</a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">What We Do</div>
+      <ul class="service-list">
+        <li>
+          <div class="service-icon"></div>
+          <div>
+            <strong>Land & Zoning Feasibility</strong>
+            <span>Know what's possible before you buy</span>
+          </div>
+        </li>
+        <li>
+          <div class="service-icon"></div>
+          <div>
+            <strong>Entitlements & Pre-Development</strong>
+            <span>Permits, variances, approvals handled</span>
+          </div>
+        </li>
+        <li>
+          <div class="service-icon"></div>
+          <div>
+            <strong>ADU & Subdivision Planning</strong>
+            <span>Add units, add value, add income</span>
+          </div>
+        </li>
+        <li>
+          <div class="service-icon"></div>
+          <div>
+            <strong>Ground-Up Construction</strong>
+            <span>SIP homes, barndominiums, multifamily</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-tag">Our Services</div>
+    <h2 class="section-h2">Everything You Need to<br>Develop with Confidence</h2>
+    <p class="section-lead">We self-perform. That means no middlemen, lower costs, and a team that's accountable from first call to final build.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Land & Zoning Feasibility</h3>
+        <p>Before you commit a dollar, know exactly what the land can support. We analyze zoning, setbacks, lot coverage, use classifications, and development potential.</p>
+        <div class="service-price">Tier 1 — From $5,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Entitlements & Pre-Development</h3>
+        <p>We navigate the approval process — permits, variances, planning board submissions, and coordination with engineers, surveyors, and municipal staff.</p>
+        <div class="service-price">Tier 2 — From $10,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Full Pre-Development Package</h3>
+        <p>End-to-end pre-development management. Site work, earthmoving, driveway, septic, utility coordination, and full entitlement support under one roof.</p>
+        <div class="service-price">Tier 3 — From $18,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>ADU Development</h3>
+        <p>Add an accessory dwelling unit to your existing property. Rental income, family space, or long-term value — we handle design through build.</p>
+        <div class="service-price">Custom Quote</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>SIP Homes & Barndominiums</h3>
+        <p>Energy-efficient SIP panel construction and light steel barndominiums built on your land or ours. Starting at $425K on prepared 1–2 acre rural lots.</p>
+        <div class="service-price">From $425,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Site Visit Consultation</h3>
+        <p>Not sure what your land can do? We come to you. One focused site visit with a written assessment of development potential and recommended next steps.</p>
+        <div class="service-price">$750 flat fee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="tiers" id="tiers">
+  <div class="section-inner">
+    <div class="section-tag">Consulting Packages</div>
+    <h2 class="section-h2">Choose Your Starting Point</h2>
+    <p class="section-lead">Flat-fee consulting packages with no surprises. Pricing excludes land purchase, engineering, surveys, legal, and municipal fees.</p>
+
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tier-name">Tier 1</div>
+        <h3>Land & Zoning Feasibility</h3>
+        <div class="tier-price">$5K–$7.5K <span>flat fee</span></div>
+        <ul class="tier-features">
+          <li>Zoning analysis and use classification review</li>
+          <li>Development potential assessment</li>
+          <li>Setback, lot coverage, density analysis</li>
+          <li>Written feasibility report</li>
+          <li>Recommended path forward</li>
+        </ul>
+        <a href="#contact" class="tier-cta">Get Started</a>
+      </div>
+
+      <div class="tier-card featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-name">Tier 2</div>
+        <h3>Entitlements & Pre-Development</h3>
+        <div class="tier-price">$10K–$15K <span>flat fee</span></div>
+        <ul class="tier-features">
+          <li>Everything in Tier 1</li>
+          <li>Permit application management</li>
+          <li>Variance and special exception filings</li>
+          <li>Planning board representation</li>
+          <li>Engineer and surveyor coordination</li>
+          <li>Municipal staff liaison</li>
+        </ul>
+        <a href="#contact" class="tier-cta">Get Started</a>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-name">Tier 3</div>
+        <h3>Full Pre-Development</h3>
+        <div class="tier-price">$18K+ <span>flat fee</span></div>
+        <ul class="tier-features">
+          <li>Everything in Tiers 1 & 2</li>
+          <li>Site work and earthmoving oversight</li>
+          <li>Driveway, septic, utility coordination</li>
+          <li>Full construction-ready package</li>
+          <li>Ongoing project management</li>
+          <li>Lender-ready documentation</li>
+        </ul>
+        <a href="#contact" class="tier-cta">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="section-inner">
+    <div class="section-tag">Why Backroad</div>
+    <h2 class="section-h2">We Don't Just Consult.<br>We Build.</h2>
+    <p class="section-lead">Most consultants hand you a report and walk away. We stay in it — from feasibility through construction — because we're builders first.</p>
+
+    <div class="why-grid">
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-point-num">01</div>
+          <div>
+            <h4>Self-Perform General Contractor</h4>
+            <p>We run our own crew. No markups on subcontractors, no finger-pointing when something goes wrong. Direct accountability on every project.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">02</div>
+          <div>
+            <h4>Rural Market Specialists</h4>
+            <p>We operate in NH, MA, and RI rural markets where most developers won't go. We know the zoning boards, the municipalities, and the land.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">03</div>
+          <div>
+            <h4>Value Manufacturing Focus</h4>
+            <p>We don't speculate. We manufacture value through zoning, entitlements, use reclassification, and adaptive reuse — on every deal.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">04</div>
+          <div>
+            <h4>Active Portfolio Operators</h4>
+            <p>We're not just consultants — we're active developers with deals in the ground right now. We know what works because we're doing it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual">
+        <div class="why-stat">
+          <div class="why-stat-num">NH · MA · RI</div>
+          <div class="why-stat-label">Active markets with deep local relationships and municipal knowledge</div>
+        </div>
+        <div class="why-stat">
+          <div class="why-stat-num">$0</div>
+          <div class="why-stat-label">Speculation. Every dollar of value is manufactured through strategy, not hope.</div>
+        </div>
+        <div class="why-stat">
+          <div class="why-stat-num">100%</div>
+          <div class="why-stat-label">Self-performed construction. We control the build, the budget, and the timeline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-h2">Book a Call or Request a Quote</h2>
+    <p class="section-lead">Tell us about your land or project. We'll respond within 24 hours to schedule a call or site visit.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's Talk About What Your Land Can Do</h3>
+        <p>Whether you own raw land, a property ready for an ADU, or you're looking to develop ground-up — we start with a conversation. No pressure, no obligation.</p>
+
+        <div class="contact-detail">
+          <div class="contact-item">
+            <div class="contact-item-icon">✉</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              backroadfarms603@gmail.com
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Service Area</strong>
+              New Hampshire · Massachusetts · Rhode Island
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⏱</div>
+            <div class="contact-item-text">
+              <strong>Response Time</strong>
+              Within 24 hours on all inquiries
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Submit Your Request</div>
+        <form action="https://formsubmit.co/backroadfarms603@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Backroad Farms & Growth Inquiry">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://backroadholdings.com">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="first_name" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" name="last_name" placeholder="Smith" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="john@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="(603) 555-0100">
+          </div>
+
+          <div class="form-group">
+            <label>What Are You Looking For?</label>
+            <select name="service" required>
+              <option value="" disabled selected>Select a service...</option>
+              <option value="tier1">Tier 1 — Land & Zoning Feasibility ($5K–$7.5K)</option>
+              <option value="tier2">Tier 2 — Entitlements & Pre-Development ($10K–$15K)</option>
+              <option value="tier3">Tier 3 — Full Pre-Development ($18K+)</option>
+              <option value="adu">ADU Development</option>
+              <option value="sip">SIP Home or Barndominium</option>
+              <option value="site-visit">Site Visit Consultation ($750)</option>
+              <option value="other">Not Sure — Let's Talk</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Tell Us About Your Property or Project</label>
+            <textarea name="message" placeholder="Location, acreage, current zoning, what you're hoping to build or achieve..."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">Submit Request →</button>
+          <p class="form-note">We respond within 24 hours. No spam, ever.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Backroad Farms & Growth</div>
+  <p class="footer-sub">A division of Backroad Holdings · Rural Land Development Consulting · NH · MA · RI</p>
+  <div class="footer-links">
+    <a href="https://www.backroadholdings.com">Backroad Holdings</a>
+    <a href="#services">Services</a>
+    <a href="#tiers">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.instagram.com/mrruraldevelopment">@mrruraldevelopment</a>
+  </div>
+</footer>
+
+</body>
+</html>
